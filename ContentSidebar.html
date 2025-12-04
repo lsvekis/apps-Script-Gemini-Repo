@@ -1,0 +1,20 @@
+<div>
+  <h2>AI Content Generator</h2>
+  <input id="topic" placeholder="Topic" style="width:100%;margin-bottom:8px"/>
+  <input id="style" placeholder="Style" style="width:100%;margin-bottom:8px"/>
+  <input id="length" placeholder="Length" style="width:100%;margin-bottom:8px"/>
+  <button onclick="generate()">Generate</button>
+  <pre id="output"></pre>
+
+  <script>
+    function generate() {
+      google.script.run.withSuccessHandler(res =>
+        document.getElementById("output").textContent = res.message
+      ).generateContent(
+        document.getElementById("topic").value,
+        document.getElementById("style").value,
+        document.getElementById("length").value,
+      );
+    }
+  </script>
+</div>

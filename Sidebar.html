@@ -1,0 +1,15 @@
+<div>
+  <h2>AI Analyzer</h2>
+  <button onclick="run('analyzeSelectedText')">Analyze Selected Text</button>
+  <button onclick="run('summarizeDocument')">Summarize Document</button>
+  <button onclick="run('rewriteForClarity')">Rewrite for Clarity</button>
+  <pre id="output"></pre>
+
+  <script>
+    function run(fn) {
+      google.script.run.withSuccessHandler(r =>
+        document.getElementById("output").textContent = r
+      )[fn]();
+    }
+  </script>
+</div>
